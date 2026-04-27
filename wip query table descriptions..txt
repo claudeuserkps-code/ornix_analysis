@@ -1,0 +1,89 @@
+(below 4 tables store quotation, sales order, production order)
+fa.ord_voucher:
+	-non stock voucher movements
+	-voucher primary details (single line)
+fa.ord_voucher_properties:
+	-fk ord voucher
+	-extra properties
+	-name value pairs.
+fa.ord_voucher_row:
+	-fk ord voucher
+	-voucher row primary details (single line)
+fa.ord_voucher_row_properties:
+	-fk ord voucher row
+	-extra properties
+	-name value pairs.
+
+fa.link_quote_voucher_row_ledger:
+	-fk ord voucher row
+	-bom details
+	-rm table (rm id)
+	-rm process table
+	utility tables:
+	fa.ledger 
+		- fk ledger group id
+	fa.ledger group
+		- has ledger group details
+
+master.voucher_book
+	- fk voucher book type
+master.voucher_book_type
+	- predefined
+
+fa.department:
+	- department master	
+fa.godown:
+	- inventory movements
+	- every godown has a department.
+	- godown_type: 0: department, 1: bag, 2: tree
+
+fa.bag:
+	-bag details 
+	-fk godown to get inventory details
+
+fa.bag_movement:
+	- has movement of bags
+	- if received by null -> in transit
+	- fk bag
+
+
+fa.inv_voucher:
+	-stock voucher movements
+	-voucher primary details (single line)
+fa.inv_voucher_properties:
+	-fk inv voucher
+	-extra properties
+	-name value pairs.
+fa.inv_voucher_row:
+	-fk inv voucher
+	-voucher row primary details (single line)
+		p1 : rm bag
+		p2 : document number
+		p3 : batch no
+			p3 utility:
+				-voucher_rm_bom:
+					- has break down for p3. 
+					- has production order bom detials(i.e, at the time of creating PO)
+fa.inv_voucher_row_properties:
+	-fk inv voucher row
+	-extra properties
+	-name value pairs.
+
+fa.stock_valuation:
+	- rate for a tranasaction at the time of transaction.
+	- fk inv voucher row id.
+
+fa.process:
+	- has a list of all the process
+fa.tbl_department_process:
+	- has mapping for department to process
+fa.process_history_logs:
+	- has the details of a process done in the department.
+	- fk bag movement id
+
+
+
+
+
+
+
